@@ -1,0 +1,62 @@
+[
+  {
+    "email": "mike.reynolds@northwind.io",
+    "firstName": "Mike",
+    "lastName": "Reynolds",
+    "title": "Revenue Operations Manager",
+    "company": "Northwind",
+    "companySize": "120 employees",
+    "industry": "B2B services",
+    "specificDetail": "Northwind runs a lean ops team, so reply handling can pile up quickly."
+  },
+  {
+    "email": "julia.park@acme.example",
+    "firstName": "Julia",
+    "lastName": "Park",
+    "title": "Head of Sales",
+    "company": "Acme Corp",
+    "companySize": "75 employees",
+    "industry": "field services",
+    "specificDetail": "Acme is trying to keep its sales stack lean."
+  },
+  {
+    "email": "david.thompson@vertex.example",
+    "firstName": "David",
+    "lastName": "Thompson",
+    "title": "Director of Operations",
+    "company": "Vertex Co.",
+    "companySize": "210 employees",
+    "industry": "hospitality operations",
+    "specificDetail": "Vertex already works around PMS and HubSpot processes."
+  },
+  {
+    "email": "sarah.lopez@brightline.example",
+    "firstName": "Sarah",
+    "lastName": "Lopez",
+    "title": "Customer Success Lead",
+    "company": "Brightline",
+    "companySize": "60 employees",
+    "industry": "software services",
+    "specificDetail": "Brightline separates customer success and operations ownership."
+  },
+  {
+    "email": "anita.rao@pioneer.example",
+    "firstName": "Anita",
+    "lastName": "Rao",
+    "title": "VP Operations",
+    "company": "Pioneer Inc.",
+    "companySize": "180 employees",
+    "industry": "logistics",
+    "specificDetail": "Pioneer is in quarter-end mode and wants low-friction timing."
+  },
+  {
+    "email": "ben.kirk@summit.example",
+    "firstName": "Ben",
+    "lastName": "Kirk",
+    "title": "Sales Manager",
+    "company": "Summit Labs",
+    "companySize": "95 employees",
+    "industry": "life sciences",
+    "specificDetail": "Summit Labs has an active sales team, but this reply is automatic."
+  }
+]

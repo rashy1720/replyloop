@@ -1,0 +1,16 @@
+{
+  "name": "replyloop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Connector-first email reply automation control panel for sales and customer teams.",
+  "scripts": {
+    "start": "node src/server.js",
+    "run:batch": "node scripts/run-batch.js",
+    "reset": "node scripts/reset-store.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

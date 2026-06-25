@@ -1,0 +1,56 @@
+[
+  {
+    "id": "reply_mike_interested",
+    "threadId": "thread_001",
+    "from": "mike.reynolds@northwind.io",
+    "subject": "Re: Quick thought for Northwind",
+    "receivedAt": "2026-06-24T15:24:00.000Z",
+    "body": "Hi Alex, this looks useful. We have a small ops team and reply follow-up gets messy fast. Can we talk next week?",
+    "priorContext": "Initial outbound note mentioned reducing overnight reply backlog and keeping human approval on every draft."
+  },
+  {
+    "id": "reply_julia_price",
+    "threadId": "thread_002",
+    "from": "julia.park@acme.example",
+    "subject": "Re: Reply workflow",
+    "receivedAt": "2026-06-24T15:31:00.000Z",
+    "body": "Thanks. Interesting, but this sounds too expensive for us right now. We are trying to avoid another sales tool.",
+    "priorContext": "Initial outbound note positioned Replyloop as a way for lean sales teams to review reply drafts by 9am."
+  },
+  {
+    "id": "reply_david_pms_question",
+    "threadId": "thread_003",
+    "from": "david.thompson@vertex.example",
+    "subject": "Re: Inbound replies",
+    "receivedAt": "2026-06-24T15:38:00.000Z",
+    "body": "Does it integrate with our PMS and HubSpot? We cannot rip out the systems the team already uses.",
+    "priorContext": "Initial outbound note referenced connector-assisted workflows and Gmail drafts."
+  },
+  {
+    "id": "reply_sarah_referral",
+    "threadId": "thread_004",
+    "from": "sarah.lopez@brightline.example",
+    "subject": "Re: Customer replies",
+    "receivedAt": "2026-06-24T15:45:00.000Z",
+    "body": "I am not the right person for this. Our operations lead Priya owns inbox workflows.",
+    "priorContext": "Initial outbound note asked who owns inbound reply handling and customer follow-up."
+  },
+  {
+    "id": "reply_anita_timing",
+    "threadId": "thread_005",
+    "from": "anita.rao@pioneer.example",
+    "subject": "Re: Reply automation",
+    "receivedAt": "2026-06-24T15:52:00.000Z",
+    "body": "Not now. We are buried in quarter-end work and will revisit process tooling next month.",
+    "priorContext": "Initial outbound note offered a quick walkthrough for teams handling high-volume reply queues."
+  },
+  {
+    "id": "reply_ben_autoreply",
+    "threadId": "thread_006",
+    "from": "ben.kirk@summit.example",
+    "subject": "Automatic reply: Reply workflow",
+    "receivedAt": "2026-06-24T16:02:00.000Z",
+    "body": "Automatic reply: I am out of office until July 2 and will respond when I return.",
+    "priorContext": "Initial outbound note sent to sales operations contacts."
+  }
+]

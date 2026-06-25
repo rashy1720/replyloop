@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Replyloop</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <path d="M8.5 19.5c-3.2-3.1-3.1-8.4.1-11.5 3.1-3.1 8.2-3.2 11.4-.2l4 3.8-4 3.8-4-3.8a3.6 3.6 0 0 0-5.1.1 3.7 3.7 0 0 0 0 5.2l8.5 8.2a8.8 8.8 0 0 1-10.9-5.6Z" />
+              <path d="M23.5 12.5c3.2 3.1 3.1 8.4-.1 11.5-3.1 3.1-8.2 3.2-11.4.2l-4-3.8 4-3.8 4 3.8a3.6 3.6 0 0 0 5.1-.1 3.7 3.7 0 0 0 0-5.2L12.6 6.9a8.8 8.8 0 0 1 10.9 5.6Z" />
+            </svg>
+          </div>
+          <span>Replyloop</span>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" type="button" data-view="operations">
+            <span class="icon" data-icon="gauge"></span>
+            <span>Operations</span>
+          </button>
+          <button class="nav-item" type="button" data-view="inbox">
+            <span class="icon" data-icon="inbox"></span>
+            <span>Inbox</span>
+            <span class="nav-count" id="inboxCount">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="queue">
+            <span class="icon" data-icon="queue"></span>
+            <span>Drafts</span>
+            <span class="nav-count" id="queueCount">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="history">
+            <span class="icon" data-icon="history"></span>
+            <span>Run history</span>
+          </button>
+          <button class="nav-item" type="button" data-view="connectors">
+            <span class="icon" data-icon="plug"></span>
+            <span>Apps</span>
+          </button>
+          <button class="nav-item" type="button" data-view="knowledge">
+            <span class="icon" data-icon="book"></span>
+            <span>Knowledge base</span>
+            <span class="nav-count" id="knowledgeCount">1</span>
+          </button>
+          <button class="nav-item" type="button" data-view="rules">
+            <span class="icon" data-icon="sliders"></span>
+            <span>Review rules</span>
+          </button>
+          <button class="nav-item" type="button" data-view="qa">
+            <span class="icon" data-icon="shield"></span>
+            <span>Safety checks</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="nav-item subtle" id="resetButton" type="button">
+            <span class="icon" data-icon="rotate"></span>
+            <span>Reset demo</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <button class="primary-action" id="runButton" type="button">
+            <span class="icon" data-icon="play"></span>
+            <span>Process replies</span>
+          </button>
+
+          <div class="mode-group" role="group" aria-label="Source">
+            <span class="mode-label">Source</span>
+            <button class="mode-button active" data-mode="fixtures" type="button">Demo inbox</button>
+            <button class="mode-button" data-mode="connector" type="button">Gmail/CRM</button>
+            <button class="mode-button" data-mode="browser" type="button">Browser helper</button>
+          </div>
+
+          <label class="search">
+            <span class="icon" data-icon="search"></span>
+            <input id="searchInput" type="search" placeholder="Search people, companies, emails..." />
+          </label>
+
+          <div class="profile">
+            <button class="icon-button" id="notificationButton" type="button" aria-label="Notifications">
+              <span class="icon" data-icon="bell"></span>
+              <span class="dot">3</span>
+            </button>
+            <div class="notification-menu hidden" id="notificationMenu">
+              <strong>Today</strong>
+              <span>5 drafts are ready to review.</span>
+              <span>1 reply was skipped because it is an auto reply.</span>
+              <span>Gmail is connected and ready.</span>
+            </div>
+            <div class="avatar">AK</div>
+            <div>
+              <strong>Alex Kim</strong>
+              <span>Sales Ops</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="summary-strip" aria-label="Batch summary">
+          <article class="summary-card">
+            <span class="summary-label">New emails</span>
+            <strong id="metricNew">0</strong>
+            <span class="summary-note">Not reviewed yet</span>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Drafts ready</span>
+            <strong id="metricDrafted">0</strong>
+            <span class="summary-note">Ready to check</span>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Need attention</span>
+            <strong id="metricReview">0</strong>
+            <span class="summary-note">Please look</span>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Approved</span>
+            <strong id="metricApproved">0</strong>
+            <span class="summary-note">Ready for Gmail</span>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel inbox-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Inbox</h2>
+                <span id="inboxSubtitle">0 replies</span>
+              </div>
+              <button class="secondary-button" id="refreshButton" type="button">
+                <span class="icon" data-icon="refresh"></span>
+                <span>Refresh</span>
+              </button>
+            </div>
+            <div class="inbox-list" id="inboxList"></div>
+          </section>
+
+          <section class="panel trace-panel">
+            <div class="panel-header">
+              <div>
+                <h2>What happened</h2>
+                <span id="traceSubtitle">Waiting</span>
+              </div>
+              <span class="status-pill" id="runStatus">Idle</span>
+            </div>
+            <div class="trace-list" id="traceList"></div>
+          </section>
+
+          <section class="panel queue-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Drafts to review</h2>
+                <span id="queueSubtitle">0 drafts</span>
+              </div>
+              <button class="secondary-button" id="filterButton" type="button" aria-expanded="false">
+                <span class="icon" data-icon="filter"></span>
+                <span>Filters</span>
+              </button>
+            </div>
+            <div class="filter-menu hidden" id="filterMenu">
+              <button class="filter-option active" type="button" data-filter="all">All</button>
+              <button class="filter-option" type="button" data-filter="ready">Ready</button>
+              <button class="filter-option" type="button" data-filter="attention">Needs review</button>
+              <button class="filter-option" type="button" data-filter="approved">Approved</button>
+              <button class="filter-option" type="button" data-filter="skipped">Skipped</button>
+            </div>
+            <div class="queue-table-wrap">
+              <table class="queue-table">
+                <thead>
+                  <tr>
+                    <th>Person</th>
+                    <th>Customer need</th>
+                    <th>Check</th>
+                    <th>Next step</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="queueBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel detail-panel">
+            <div class="detail-header">
+              <div>
+                <h2 id="detailTitle">Selected draft</h2>
+                <span id="detailMeta">No draft selected</span>
+              </div>
+              <button class="secondary-button" id="viewOriginalButton" type="button">
+                <span class="icon" data-icon="mail"></span>
+                <span>Original email</span>
+              </button>
+            </div>
+
+            <div class="detail-body">
+              <aside class="detail-facts">
+                <dl>
+                  <div>
+                    <dt>Customer need</dt>
+                    <dd id="factIntent">-</dd>
+                  </div>
+                  <div>
+                    <dt>Certainty</dt>
+                    <dd>
+                      <span id="factConfidence">-</span>
+                      <span class="meter"><span id="confidenceBar"></span></span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Draft check</dt>
+                    <dd id="factQa">-</dd>
+                  </div>
+                  <div>
+                    <dt>Source</dt>
+                    <dd id="factConnector">-</dd>
+                  </div>
+                </dl>
+                <div class="mini-section">
+                  <h3>Why this draft</h3>
+                  <p id="factRationale">Select a draft to review it.</p>
+                </div>
+                <div class="mini-section">
+                  <h3>Customer email</h3>
+                  <p id="originalPreview">Select an inbox message to preview it.</p>
+                </div>
+              </aside>
+
+              <section class="editor">
+                <div class="editor-toolbar">
+                  <button class="tool-button" data-format="bold" type="button" aria-label="Bold"><strong>B</strong></button>
+                  <button class="tool-button italic" data-format="italic" type="button" aria-label="Italic">I</button>
+                  <button class="tool-button" data-format="list" type="button" aria-label="Bulleted list"><span class="icon" data-icon="list"></span></button>
+                  <button class="tool-button" data-format="link" type="button" aria-label="Insert link"><span class="icon" data-icon="link"></span></button>
+                  <select id="toneSelect" aria-label="Tone">
+                    <option>Professional</option>
+                    <option>Warm</option>
+                    <option>Direct</option>
+                  </select>
+                </div>
+                <textarea id="draftEditor" spellcheck="true"></textarea>
+                <div class="editor-footer">
+                  <span id="wordCount">0 words</span>
+                  <span id="saveState">Saved</span>
+                </div>
+              </section>
+
+              <aside class="actions-panel">
+                <button class="approve-button" id="approveButton" type="button">
+                  <span class="icon" data-icon="check"></span>
+                  <span>Approve</span>
+                </button>
+                <button class="action-button" id="editButton" type="button">
+                  <span class="icon" data-icon="edit"></span>
+                  <span>Edit</span>
+                </button>
+                <button class="action-button" id="skipButton" type="button">
+                  <span class="icon" data-icon="skip"></span>
+                  <span>Skip</span>
+                </button>
+                <div class="activity" id="activityList"></div>
+              </aside>
+            </div>
+          </section>
+        </section>
+
+        <section class="setup-grid" aria-label="Company setup">
+          <section class="panel setup-panel apps-panel" id="appsPanel">
+            <div class="panel-header">
+              <div>
+                <h2>Apps</h2>
+                <span>Connect email, CRM, and team tools</span>
+              </div>
+              <span class="status-pill" id="connectorSummary">0 connected</span>
+            </div>
+            <div class="connector-list" id="connectorList"></div>
+          </section>
+
+          <section class="panel setup-panel knowledge-panel" id="knowledgePanel">
+            <div class="panel-header">
+              <div>
+                <h2>Knowledge base</h2>
+                <span>Upload files or paste approved answers</span>
+              </div>
+              <button class="secondary-button" id="kbSampleButton" type="button">
+                <span class="icon" data-icon="book"></span>
+                <span>Add sample</span>
+              </button>
+            </div>
+            <div class="knowledge-body">
+              <div class="upload-box">
+                <input class="hidden" id="kbFileInput" type="file" multiple accept=".txt,.md,.csv,.json,.pdf,.doc,.docx" />
+                <button class="secondary-button" id="kbUploadButton" type="button">
+                  <span class="icon" data-icon="upload"></span>
+                  <span>Upload files</span>
+                </button>
+                <span>Docs, FAQs, PDFs, and policy notes become guidance for drafts.</span>
+              </div>
+              <div class="kb-form">
+                <input id="kbTitleInput" type="text" placeholder="Example: Pricing FAQ" />
+                <textarea id="kbTextInput" placeholder="Paste approved answer, product notes, policies, or customer-facing wording..."></textarea>
+                <button class="approve-button" id="kbAddTextButton" type="button">
+                  <span class="icon" data-icon="check"></span>
+                  <span>Add to knowledge base</span>
+                </button>
+              </div>
+              <div class="knowledge-list" id="knowledgeList"></div>
+            </div>
+          </section>
+
+          <section class="panel setup-panel compact-panel" id="historyPanel">
+            <div class="panel-header">
+              <div>
+                <h2>Run history</h2>
+                <span>Recent automation runs</span>
+              </div>
+            </div>
+            <div class="simple-list" id="runHistoryList"></div>
+          </section>
+
+          <section class="panel setup-panel compact-panel" id="rulesPanel">
+            <div class="panel-header">
+              <div>
+                <h2>Review rules</h2>
+                <span>Plain-language sending rules</span>
+              </div>
+            </div>
+            <div class="simple-list" id="rulesList"></div>
+          </section>
+
+          <section class="panel setup-panel compact-panel" id="qaPanel">
+            <div class="panel-header">
+              <div>
+                <h2>Safety checks</h2>
+                <span>What Replyloop checks before approval</span>
+              </div>
+            </div>
+            <div class="simple-list" id="safetyList"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
